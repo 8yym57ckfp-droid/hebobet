@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<script>(function(){try{var p=location.pathname,s=p.includes('/admin/')?'admin':(p.includes('/owner/')?'owner':'member'),k='safepays-'+s+'-theme';if(localStorage.getItem(k)==='dark')document.documentElement.classList.add('dark-theme')}catch(e){}})();</script>
+<meta charset="utf-8"><script data-theme-early>(function(){var p=location.pathname||"",isAdmin=p.indexOf("/admin/")!==-1,isOwner=p.indexOf("/owner/")!==-1,scope=isAdmin?"admin":isOwner?"owner":"member",theme="dark";try{theme=localStorage.getItem("safepays-"+scope+"-theme")||"dark"}catch(_){}theme="dark";var root=document.documentElement;root.classList.toggle("dark-theme",theme==="dark");if(isAdmin)root.classList.add("admin-portal");if(isOwner)root.classList.add("owner-portal");function apply(){var b=document.body;if(!b)return false;if(isAdmin)b.classList.add("admin-body");else if(isOwner)b.classList.add("admin-body","owner-page");else if(!b.classList.contains("maintenance-page")){b.classList.add("member-premium");b.dataset.memberTheme="obsidian"}b.classList.toggle("dark-theme",theme==="dark");return true}if(!apply()){var watch=new MutationObserver(function(){if(apply())watch.disconnect()});watch.observe(root,{childList:true})}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EC PAY — Hesabınızı Oluşturun</title>
+<meta name="theme-color" content="#061426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=20261210.7">
+<script src="assets/app.js?v=20261210.6"></script>
+<script src="assets/i18n.js"></script>
+<link rel="stylesheet" href="assets/dark-theme.css">
+<style>
+.terms-row{margin-top:4px}
+.terms-label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.terms-label input{width:18px;height:18px;accent-color:#168cff}
+.terms-row.field-invalid .terms-label{color:#ff5b70}
+.terms-row .field-error{margin:6px 0 0 26px}
+.field.field-invalid input{border-color:#ff4d68!important;box-shadow:0 0 0 2px rgba(255,77,104,.12)!important}
+.field.field-invalid .field-error{color:#ff4d68!important}
+</style>
+<script src="assets/maintenance.js?v=20261203.3"></script>
+<link rel="stylesheet" href="assets/member-premium.css?v=21"><link rel="stylesheet" href="assets/member-obsidian.css?v=6"><link rel="stylesheet" href="assets/member-mobile-polish.css?v=4">
+</head>
+<body class="auth-public member-premium dark-theme" data-member-theme="obsidian">
+<div class="pl-ambient-bg" aria-hidden="true">
+  <span class="pl-ambient-orb pl-ambient-orb-a"></span>
+  <span class="pl-ambient-orb pl-ambient-orb-b"></span>
+  <span class="pl-ambient-orb pl-ambient-orb-c"></span>
+  <span class="pl-ambient-stars pl-ambient-stars-a"></span>
+  <span class="pl-ambient-stars pl-ambient-stars-b"></span>
+</div>
+<div class="auth-page">
+  <aside class="auth-scene" aria-label="EC PAY'e katılın">
+    <a class="auth-scene-brand" href="index.html"><img src="assets/ecpay-mark-admin.svg?v=20261210.4" alt=""><span><b>EC</b><b>PAY</b></span></a>
+    <span class="auth-scene-kicker">YENİ BİR BAŞLANGIÇ · EC PAY</span>
+    <h2>Dijital<br>finansın<br><span style="color:#e3fa4d">yeni yolu.</span></h2>
+    <p class="auth-scene-copy">Hesabınızı oluşturun; TRC20 ve ERC20 ağlarında yatırımlarınızı, cüzdanlarınızı ve destek taleplerinizi hesabınızdan yönetin.</p>
+    <div class="auth-visual-stage" aria-hidden="true"><i class="auth-coin one">₮</i><div class="auth-visual-sphere"></div><i class="auth-coin two">₮</i><div class="auth-network-labels"><span>TRON · TRC20</span><span>ETHEREUM · ERC20</span></div></div>
+    <div class="auth-scene-points" aria-hidden="true"><span>✦ Tek üyelik, kolay yönetim</span><span>◈ Şeffaf işlem takibi</span></div>
+  </aside>
+  <section class="auth-wrap">
+    <div class="auth">
+      <a class="logo public-logo auth-logo" href="index.html">
+        <img src="assets/ecpay-mark-admin.svg?v=20261210.4" alt="EC PAY">
+        <span class="logo-words"><b>EC</b><b>PAY</b></span>
+      </a>
+      <h1>Hesabınızı Oluşturun</h1>
+      <p>EC PAY'e katılın ve dijital finans işlemlerinizi hesabınızdan yönetin.</p>
+
+      <form id="registerForm" novalidate>
+        <div class="auth-name-grid">
+          <div class="field"><label for="firstName">Ad</label><input id="firstName" required autocomplete="given-name"></div>
+          <div class="field"><label for="lastName">Soyad</label><input id="lastName" required autocomplete="family-name"></div>
+        </div>
+        <div class="field" id="usernameField">
+          <label for="username">Kullanıcı Adı</label>
+          <input id="username" required autocomplete="username" maxlength="20" placeholder="kullaniciadi" aria-describedby="usernameError">
+          <p id="usernameError" class="field-error" role="alert"></p>
+        </div>
+        <div class="field" id="phoneField">
+          <label for="phone">Telefon</label>
+          <div class="phone-input-wrap">
+            <span class="phone-prefix">+90</span>
+            <input id="phone" required inputmode="numeric" pattern="[0-9]*" type="tel" autocomplete="tel" maxlength="10" placeholder="5xx xxx xx xx" aria-label="Telefon numarası" aria-describedby="phoneError">
+          </div>
+          <p id="phoneError" class="field-error" role="alert"></p>
+        </div>
+        <div class="field" id="emailField">
+          <label for="email">E-posta</label>
+          <input id="email" type="email" required autocomplete="email" aria-describedby="emailError">
+          <p id="emailError" class="field-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="password">Şifre</label>
+          <input id="password" type="password" minlength="8" required autocomplete="new-password">
+          <small class="hint">En az 8 karakter.</small>
+        </div>
+        <div class="field">
+          <label for="referralCode">Referans kodu <span class="hint">(opsiyonel)</span></label>
+          <input id="referralCode" placeholder="SAFE-XXXX" autocomplete="off">
+        </div>
+        <div class="terms-row" id="termsField">
+          <label class="hint terms-label"><input id="terms" type="checkbox" aria-describedby="termsError"> Kullanım şartlarını kabul ediyorum.</label>
+          <p id="termsError" class="field-error" role="alert"></p>
+        </div>
+        <button type="submit" class="btn full auth-submit" id="registerBtn">Hesap Oluştur</button>
+        <p id="registerStatus" class="hint center" style="margin-top:12px"></p>
+      </form>
+      <p class="center auth-switch">Zaten hesabın var mı? <a href="login.html">Giriş Yap</a></p>
+      <p class="hint center auth-version">v113 · Kayıt sistemi aktif</p>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  const form=document.getElementById('registerForm');
+  const btn=document.getElementById('registerBtn');
+  const status=document.getElementById('registerStatus');
+  const val=id=>document.getElementById(id).value.trim();
+  const phoneInput=document.getElementById('phone');
+  const usernameInput=document.getElementById('username');
+  const usernameField=document.getElementById('usernameField');
+  const usernameError=document.getElementById('usernameError');
+  const emailInput=document.getElementById('email');
+  const phoneField=document.getElementById('phoneField');
+  const emailField=document.getElementById('emailField');
+  const phoneError=document.getElementById('phoneError');
+  const emailError=document.getElementById('emailError');
+  const termsInput=document.getElementById('terms');
+  const termsField=document.getElementById('termsField');
+  const termsError=document.getElementById('termsError');
+  function setFieldError(field, errorEl, message){
+    const input=field.querySelector('input');
+    const hasError=!!message;
+    field.classList.toggle('field-invalid',hasError);
+    if(input) input.classList.toggle('field-invalid',hasError);
+    errorEl.textContent=message||'';
+  }
+  function validPhone(raw){
+    const d=String(raw||'').replace(/\D/g,'');
+    return /^5\d{9}$/.test(d);
+  }
+  function validEmail(raw){
+    const v=String(raw||'').trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function normalizeUsername(raw){ return String(raw||'').trim().toLowerCase().replace(/^@/,''); }
+  function validUsername(raw){ return /^[a-z0-9_]{3,20}$/.test(normalizeUsername(raw)); }
+  function setUsernameError(message){ usernameField.classList.toggle('field-invalid',!!message); usernameInput.classList.toggle('field-invalid',!!message); usernameError.textContent=message||''; }
+  function localUsernameTaken(){return false;}
+  function validateUsername(){ const n=normalizeUsername(usernameInput.value); if(!n){setUsernameError('Kullanıcı adı gerekli.');return false;} if(!validUsername(n)){setUsernameError('3–20 karakter kullanın: sadece harf, rakam ve alt çizgi.');return false;} if(localUsernameTaken(n)){setUsernameError('Bu kullanıcı adı zaten kullanılıyor.');return false;} setUsernameError(''); return true; }
+  let usernameCheckTimer=null;
+  usernameInput.addEventListener('blur',async()=>{ if(!validateUsername())return; const n=normalizeUsername(usernameInput.value); clearTimeout(usernameCheckTimer); usernameCheckTimer=setTimeout(async()=>{ try{const r=await fetch('/api/auth/check-username?username='+encodeURIComponent(n)); const d=await r.json(); if(d.valid && !d.available)setUsernameError('Bu kullanıcı adı zaten kullanılıyor.');}catch(e){} },120); });
+  function validatePhone(){
+    const d=formatPhoneDigits(phoneInput.value);
+    if(!d){ setFieldError(phoneField,phoneError,'Telefon numarası gerekli.'); return false; }
+    if(!validPhone(d)){ setFieldError(phoneField,phoneError,'Geçerli bir telefon numarası girin.'); return false; }
+    setFieldError(phoneField,phoneError,''); return true;
+  }
+  function validateTerms(){
+    const ok=!!termsInput.checked;
+    termsField.classList.toggle('field-invalid',!ok);
+    termsError.textContent=ok?'':'Kayıt olmak için kullanım şartlarını kabul etmelisiniz.';
+    return ok;
+  }
+  termsInput.addEventListener('change',validateTerms);
+  function validateEmail(){
+    if(!emailInput.value.trim()){ setFieldError(emailField,emailError,'E-posta adresi gerekli.'); return false; }
+    if(!validEmail(emailInput.value)){ setFieldError(emailField,emailError,'Geçerli bir e-posta girin. Örn: ad@ornek.com'); return false; }
+    setFieldError(emailField,emailError,''); return true;
+  }
+  phoneInput.addEventListener('blur',validatePhone);
+  emailInput.addEventListener('blur',validateEmail);
+  usernameInput.addEventListener('input',()=>{ usernameInput.value=usernameInput.value.replace(/^@/,'').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20); if(usernameField.classList.contains('field-invalid')) validateUsername(); });
+  phoneInput.addEventListener('input',()=>{ if(phoneField.classList.contains('field-invalid')) validatePhone(); });
+  emailInput.addEventListener('input',()=>{ if(emailInput.value.trim()) validateEmail(); else setFieldError(emailField,emailError,''); });
+  function formatPhoneDigits(raw){
+    let digits=String(raw||'').replace(/\D/g,'');
+    // The +90 prefix is fixed; a leading 0 is never accepted.
+    if(digits.startsWith('90')) digits=digits.slice(2);
+    if(digits.startsWith('0')) digits=digits.slice(1);
+    digits=digits.slice(0,10);
+    return digits;
+  }
+  phoneInput.addEventListener('beforeinput',e=>{
+    if(e.inputType==='insertText' && e.data && /\D/.test(e.data)){ e.preventDefault(); }
+  });
+  phoneInput.addEventListener('input',()=>{
+    const digits=formatPhoneDigits(phoneInput.value);
+    phoneInput.value=digits;
+  });
+  function normalizePhone(raw){
+    let v=String(raw||'').replace(/[^0-9+]/g,'');
+    if(v.startsWith('00')) v='+'+v.slice(2);
+    if(/^0?5\d{9}$/.test(v)) return '+90'+v.replace(/^0/,'');
+    if(/^5\d{9}$/.test(v)) return '+90'+v;
+    if(/^90\d{10}$/.test(v)) return '+'+v;
+    return v;
+  }
+  form.addEventListener('submit',async e=>{
+  e.preventDefault();status.textContent='';status.style.color='';btn.disabled=true;btn.textContent='Hesap oluşturuluyor…';
+  const payload={firstName:val('firstName'),lastName:val('lastName'),username:normalizeUsername(usernameInput.value),phone:normalizePhone(phoneInput.value),email:val('email').toLowerCase(),password:document.getElementById('password').value,referralCode:val('referralCode').toUpperCase()};
+  const valid=payload.firstName.length>=2&&payload.lastName.length>=2&&validateUsername()&&validatePhone()&&validateEmail()&&validateTerms()&&payload.password.length>=8;
+  if(!valid){status.textContent='Lütfen bilgileri kontrol edin. Şifre en az 8 karakter olmalı.';status.style.color='#d34b63';btn.disabled=false;btn.textContent='Hesap Oluştur';return;}
+  try{
+    const response=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.token||!data.user){const messages={email_exists:'Bu e-posta zaten kayıtlı.',phone_exists:'Bu telefon zaten kayıtlı.',username_exists:'Bu kullanıcı adı zaten kullanılıyor.',invalid_username:'Kullanıcı adı geçersiz.',invalid_email:'Geçerli bir e-posta girin.',invalid_phone:'Geçerli bir telefon numarası girin.',weak_password:'Şifre en az 8 karakter olmalı.'};throw new Error(messages[data.error]||data.message||'Kayıt tamamlanamadı.');}
+    localStorage.setItem('safepays_api_token',data.token);localStorage.setItem('safepays_current_user',JSON.stringify(data.user));location.href='dashboard.html';
+  }catch(error){status.textContent=error.message==='Failed to fetch'?'Sunucuya bağlanılamadı. Lütfen tekrar deneyin.':error.message||'Kayıt sırasında bir hata oluştu.';status.style.color='#d34b63';btn.disabled=false;btn.textContent='Hesap Oluştur';}
+});
+})();
+</script>
+<script src="assets/member-premium.js?v=20" defer></script></body>
+</html>

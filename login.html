@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<script>(function(){try{var p=location.pathname,s=p.includes('/admin/')?'admin':(p.includes('/owner/')?'owner':'member'),k='safepays-'+s+'-theme';if(localStorage.getItem(k)==='dark')document.documentElement.classList.add('dark-theme')}catch(e){}})();</script>
+<meta charset="utf-8"><script data-theme-early>(function(){var p=location.pathname||"",isAdmin=p.indexOf("/admin/")!==-1,isOwner=p.indexOf("/owner/")!==-1,scope=isAdmin?"admin":isOwner?"owner":"member",theme="dark";try{theme=localStorage.getItem("safepays-"+scope+"-theme")||"dark"}catch(_){}theme="dark";var root=document.documentElement;root.classList.toggle("dark-theme",theme==="dark");if(isAdmin)root.classList.add("admin-portal");if(isOwner)root.classList.add("owner-portal");function apply(){var b=document.body;if(!b)return false;if(isAdmin)b.classList.add("admin-body");else if(isOwner)b.classList.add("admin-body","owner-page");else if(!b.classList.contains("maintenance-page")){b.classList.add("member-premium");b.dataset.memberTheme="obsidian"}b.classList.toggle("dark-theme",theme==="dark");return true}if(!apply()){var watch=new MutationObserver(function(){if(apply())watch.disconnect()});watch.observe(root,{childList:true})}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EC PAY — Hesabınıza Giriş Yapın</title>
+<meta name="theme-color" content="#061426">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=20261210.7">
+<script src="assets/app.js?v=20261210.6"></script>
+
+<script src="assets/i18n.js"></script>
+<link rel="stylesheet" href="assets/dark-theme.css">
+<script src="assets/maintenance.js?v=20261203.3"></script>
+<link rel="stylesheet" href="assets/member-premium.css?v=21"><link rel="stylesheet" href="assets/member-obsidian.css?v=6"><link rel="stylesheet" href="assets/member-mobile-polish.css?v=4">
+</head>
+<body class="auth-public member-premium dark-theme" data-member-theme="obsidian">
+<div class="pl-ambient-bg" aria-hidden="true">
+  <span class="pl-ambient-orb pl-ambient-orb-a"></span>
+  <span class="pl-ambient-orb pl-ambient-orb-b"></span>
+  <span class="pl-ambient-orb pl-ambient-orb-c"></span>
+  <span class="pl-ambient-stars pl-ambient-stars-a"></span>
+  <span class="pl-ambient-stars pl-ambient-stars-b"></span>
+</div>
+<div class="auth-page">
+  <aside class="auth-scene" aria-label="EC PAY hesap girişi">
+    <a class="auth-scene-brand" href="index.html"><img src="assets/ecpay-mark-admin.svg?v=20261210.4" alt=""><span><b>EC</b><b>PAY</b></span></a>
+    <span class="auth-scene-kicker">HESABINIZ GÜVENDE · EC PAY</span>
+    <h2>Finansın<br><span style="color:#73c8ff">kontrolü</span><br>sizde.</h2>
+    <p class="auth-scene-copy">Hesabınıza güvenle dönün. Yatırımlarınızı, cüzdanlarınızı ve tüm hareketlerinizi tek yerden yönetin.</p>
+    <div class="auth-visual-stage" aria-hidden="true"><i class="auth-coin one">₮</i><div class="auth-visual-sphere"></div><i class="auth-coin two">₮</i><div class="auth-network-labels"><span>TRON · TRC20</span><span>ETHEREUM · ERC20</span></div></div>
+    <div class="auth-scene-points" aria-hidden="true"><span>● Güvenli hesap erişimi</span><span>↗ Anlık hareket takibi</span></div>
+  </aside>
+  <section class="auth-wrap">
+    <div class="auth">
+      <a class="logo public-logo auth-logo" href="index.html">
+        <img src="assets/ecpay-mark-admin.svg?v=20261210.4" alt="EC PAY">
+        <span class="logo-words"><b>EC</b><b>PAY</b></span>
+      </a>
+      <h1>Hesabınıza Giriş Yapın</h1>
+      <p>Dünya çapında güvenli ve hızlı işlemler için hemen giriş yapın.</p>
+
+      <form onsubmit="return testLogin(event)">
+        <div class="field">
+          <label for="loginEmail">E-posta, kullanıcı adı veya telefon</label>
+          <input id="loginEmail" required placeholder="E-posta, kullanıcı adı veya telefon" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Şifre</label>
+          <input id="loginPassword" type="password" required placeholder="Şifrenizi girin" autocomplete="current-password">
+        </div>
+        <div class="auth-row">
+          <label class="hint auth-remember"><input type="checkbox"> Beni hatırla</label>
+          <a class="hint auth-forgot" href="#" onclick="openForgotPassword(event)">Şifremi Unuttum</a>
+        </div>
+        <button type="submit" class="btn full auth-submit">Giriş Yap</button>
+      </form>
+      <p class="center auth-switch">Hesabın yok mu? <a href="register.html">Kayıt Ol</a></p>
+    </div>
+  </section>
+</div>
+<script>
+async function testLogin(e){
+  e.preventDefault();const raw=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;
+  const digits=String(raw).replace(/\D/g,'');let phone=null;if(digits.startsWith('90')){if(digits.slice(2).startsWith('5')&&digits.length===12)phone='+90'+digits.slice(2);}else if(digits.startsWith('0')){if(digits.slice(1).startsWith('5')&&digits.length===11)phone='+90'+digits.slice(1);}else if(digits.startsWith('5')&&digits.length===10)phone='+90'+digits;
+  try{
+    const payload={password};if(phone)payload.phone=phone;else payload.email=raw.toLowerCase();
+    const response=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.token||!data.user)throw new Error(data.error==='invalid_credentials'?'Giriş bilgileri hatalı. E-posta, kullanıcı adı veya telefon ile şifrenizi kontrol edin.':data.message||'Giriş yapılamadı.');
+    localStorage.setItem('safepays_api_token',data.token);localStorage.setItem('safepays_current_user',JSON.stringify(data.user));location.href='dashboard.html';
+  }catch(error){showErrorModal('Giriş yapılamadı',error.message==='Failed to fetch'?'Sunucuya bağlanılamadı. Biraz sonra tekrar deneyin.':error.message||'Bağlantı hatası. Lütfen tekrar deneyin.');}
+  return false;
+}
+</script>
+
+<style>
+.sp-forgot-backdrop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.sp-forgot-backdrop.open{display:flex}
+.sp-forgot-modal{width:min(100%,460px);background:#0a1c31;border:1px solid #1d456d;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.55);padding:28px;color:#fff;position:relative}
+.sp-forgot-close{position:absolute;right:16px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid #294d70;background:#102945;color:#a9bfd5;font-size:25px;cursor:pointer}
+.sp-forgot-kicker{font-size:11px;letter-spacing:4px;color:#35a7ff;font-weight:800;margin-top:8px}
+.sp-forgot-modal h3{font-size:25px;margin:10px 0 8px}.sp-forgot-modal p{color:#9fb4ca;line-height:1.55;margin:0 0 18px}
+.sp-forgot-modal label{display:block;color:#d9e6f2;font-size:13px;font-weight:700;margin-bottom:7px}.sp-forgot-modal input{width:100%;box-sizing:border-box;border:1px solid #294b6d;background:#07182b;color:#fff;border-radius:12px;padding:14px;font-size:15px;outline:none}.sp-forgot-modal input:focus{border-color:#2997ff;box-shadow:0 0 0 3px rgba(41,151,255,.13)}
+.sp-forgot-error{min-height:20px;color:#ff7181;font-size:12px;font-weight:700;margin:8px 0}.sp-forgot-actions{display:flex;gap:10px;margin-top:12px}.sp-forgot-actions button{flex:1;border:0;border-radius:12px;padding:13px;font-weight:800;font-size:14px;cursor:pointer}.sp-forgot-primary{background:linear-gradient(135deg,#168cff,#5a50ee);color:#fff}.sp-forgot-secondary{background:#102945;color:#c5d7e8;border:1px solid #294b6d!important}
+.sp-forgot-note{font-size:11px!important;color:#7f9ab4!important;margin-top:10px!important}
+</style>
+<div id="spForgotBackdrop" class="sp-forgot-backdrop" aria-hidden="true">
+  <div class="sp-forgot-modal" role="dialog" aria-modal="true" aria-labelledby="spForgotTitle">
+    <button class="sp-forgot-close" type="button" onclick="closeForgotPassword()" aria-label="Kapat">×</button>
+    <div class="sp-forgot-kicker">EC PAY</div>
+    <h3 id="spForgotTitle">Şifreni sıfırla</h3>
+    <p id="spForgotText">Kayıtlı e-posta adresini veya telefon numaranı gir.</p>
+    <div id="spForgotBody"></div>
+  </div>
+</div>
+<script>
+function openForgotPassword(e){
+  e?.preventDefault();
+  const b=document.getElementById('spForgotBackdrop');
+  document.getElementById('spForgotTitle').textContent='Şifreni sıfırla';
+  document.getElementById('spForgotText').textContent='Kayıtlı e-posta adresini gir. Güvenlik kodu e-posta adresine gönderilecek.';
+  document.getElementById('spForgotBody').innerHTML=`<label for="forgotIdentifier">E-posta</label><input id="forgotIdentifier" autocomplete="email" inputmode="email" placeholder="ornek@mail.com"><div id="forgotError" class="sp-forgot-error"></div><div class="sp-forgot-actions"><button type="button" class="sp-forgot-secondary" onclick="closeForgotPassword()">Vazgeç</button><button type="button" class="sp-forgot-primary" onclick="forgotFindAccount()">Kodu Gönder</button></div>`;
+  b.classList.add('open');b.setAttribute('aria-hidden','false');document.body.classList.add('sp-modal-open');setTimeout(()=>document.getElementById('forgotIdentifier')?.focus(),50);
+}
+function closeForgotPassword(){const b=document.getElementById('spForgotBackdrop');if(b){b.classList.remove('open');b.setAttribute('aria-hidden','true');document.body.classList.remove('sp-modal-open')}}
+function forgotErrorMessage(code){
+  const map={invalid_email:'Geçerli bir e-posta adresi girin.',email_send_failed:'E-posta gönderilemedi. Gönderici ayarlarını kontrol edin.',email_provider_not_configured:'Şifre sıfırlama için e-posta gönderimi yapılandırılmamış.',invalid_code:'Güvenlik kodu hatalı.',code_expired:'Kodun süresi dolmuş veya artık geçerli değil.',too_many_attempts:'Çok fazla hatalı deneme yapıldı. Yeni kod isteyin.'};
+  return map[code]||'İşlem sırasında bir sorun oluştu. Lütfen tekrar deneyin.';
+}
+async function forgotFindAccount(){
+  const input=document.getElementById('forgotIdentifier');const err=document.getElementById('forgotError');
+  const email=String(input?.value||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Geçerli bir e-posta adresi girin.';return}
+  err.textContent='';
+  try{
+    const r=await fetch('/api/password-reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'send',email})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok){err.textContent=forgotErrorMessage(d.error);return}
+  }catch(e){err.textContent='E-posta servisine ulaşılamadı. Lütfen tekrar deneyin.';return}
+  sessionStorage.setItem('safepays_forgot_target',JSON.stringify({email}));
+  document.getElementById('spForgotTitle').textContent='Güvenlik kodunu gir';
+  document.getElementById('spForgotText').textContent='6 haneli kod e-posta adresinize gönderildi. Kod 10 dakika geçerlidir.';
+  document.getElementById('spForgotBody').innerHTML=`<label for="forgotCode">Güvenlik kodu</label><input id="forgotCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6 haneli kod"><label for="forgotNewPassword" style="margin-top:12px">Yeni şifre</label><input id="forgotNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="En az 8 karakter"><div id="forgotError" class="sp-forgot-error"></div><div class="sp-forgot-actions"><button type="button" class="sp-forgot-secondary" onclick="closeForgotPassword()">Vazgeç</button><button type="button" class="sp-forgot-primary" onclick="completeForgotPassword()">Şifreyi Güncelle</button></div>`;
+  setTimeout(()=>document.getElementById('forgotCode')?.focus(),50);
+}
+async function completeForgotPassword(){
+  const code=String(document.getElementById('forgotCode')?.value||'').trim();
+  const pass=String(document.getElementById('forgotNewPassword')?.value||'');
+  const err=document.getElementById('forgotError');
+  if(!/^\d{6}$/.test(code)){err.textContent='6 haneli güvenlik kodunu girin.';return}
+  if(pass.length<8){err.textContent='Yeni şifre en az 8 karakter olmalı.';return}
+  let target={};try{target=JSON.parse(sessionStorage.getItem('safepays_forgot_target')||'{}')}catch(e){}
+  if(!target.email){err.textContent='Sıfırlama oturumu bulunamadı. Yeni kod isteyin.';return}
+  err.textContent='';
+  try{
+    // newPassword is sent together with the code so the server verifies + updates the real account
+    // atomically. The client never mutates passwords itself (that was the old, broken localStorage-only flow).
+    const r=await fetch('/api/password-reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'verify',email:target.email,code,newPassword:pass})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok){err.textContent=forgotErrorMessage(d.error);return}
+    sessionStorage.removeItem('safepays_forgot_target');closeForgotPassword();showAppModal('Şifre güncellendi','Yeni şifreniz başarıyla oluşturuldu. Yeni şifrenizle giriş yapabilirsiniz.','info');
+  }catch(e){err.textContent='Şifre sıfırlama servisine ulaşılamadı. Lütfen tekrar deneyin.';}
+}
+</script>
+
+<script src="assets/member-premium.js?v=20" defer></script></body>
+</html>

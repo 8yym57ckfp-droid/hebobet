@@ -1,0 +1,20 @@
+{
+  "name": "ecpay-v252",
+  "version": "252.0.0",
+  "private": true,
+  "description": "EC PAY account and transaction API with PostgreSQL persistence",
+  "scripts": {
+    "start": "node server/server.js",
+    "hash-password": "node server/hash-password.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.5.0",
+    "cheerio": "1.0.0",
+    "mammoth": "1.13.0",
+    "pg": "^8.16.3",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
